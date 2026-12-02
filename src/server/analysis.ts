@@ -58,7 +58,7 @@ export interface QuickAnalysisResponse {
 }
 
 export const getQuickAnalysis = createServerFn({ method: 'GET' })
-  .inputValidator(
+  .validator(
     z.object({
       ecosystem: ecosystemSchema,
       name: z.string().min(1),
@@ -156,7 +156,7 @@ async function loadLatestResult(
 }
 
 export const getPackageAnalysis = createServerFn({ method: 'GET' })
-  .inputValidator(
+  .validator(
     z.object({
       ecosystem: ecosystemSchema,
       name: z.string().min(1),
@@ -190,7 +190,7 @@ export const getPackageAnalysis = createServerFn({ method: 'GET' })
   })
 
 export const getJobStatus = createServerFn({ method: 'GET' })
-  .inputValidator(z.object({ jobId: z.coerce.number() }).parse)
+  .validator(z.object({ jobId: z.coerce.number() }).parse)
   .handler(async (ctx): Promise<AnalysisResponse> => {
     const { jobId } = ctx.data
 
@@ -218,7 +218,7 @@ export const getJobStatus = createServerFn({ method: 'GET' })
   })
 
 export const searchPackages = createServerFn({ method: 'GET' })
-  .inputValidator(
+  .validator(
     z.object({
       ecosystem: ecosystemSchema,
       query: z.string().min(1),

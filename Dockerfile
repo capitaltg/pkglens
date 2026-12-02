@@ -12,7 +12,7 @@
 # Build for EKS:
 #   docker buildx build --platform linux/amd64 -t <ecr>/deplens:latest --push .
 
-ARG NODE_IMAGE=node:22-bookworm-slim
+ARG NODE_IMAGE=node:24-trixie-slim
 
 # ─── Build dist/ (runs natively on the build host arch) ──────────────────────
 FROM --platform=$BUILDPLATFORM ${NODE_IMAGE} AS builder

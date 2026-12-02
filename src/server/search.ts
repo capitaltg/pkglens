@@ -10,7 +10,7 @@ export interface RegistryResult {
 }
 
 export const searchRegistry = createServerFn({ method: 'GET' })
-  .inputValidator(
+  .validator(
     z.object({ ecosystem: ecosystemSchema, query: z.string().min(2) }).parse,
   )
   .handler(async (ctx): Promise<RegistryResult[]> => {

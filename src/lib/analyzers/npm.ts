@@ -67,8 +67,7 @@ export async function analyzeNpmPackage(
   const distTags = meta['dist-tags'] as Record<string, string> | undefined
   const version: string = distTags?.latest ?? 'unknown'
   const versions = meta.versions as
-    | Record<string, Record<string, unknown>>
-    | undefined
+    Record<string, Record<string, unknown>> | undefined
   const versionMeta: Record<string, unknown> = versions?.[version] ?? {}
 
   const directDeps: Record<string, string> =
@@ -121,8 +120,7 @@ async function quickFromMeta(
   const distTags = meta['dist-tags'] as Record<string, string> | undefined
   const version: string = distTags?.latest ?? 'unknown'
   const versions = meta.versions as
-    | Record<string, Record<string, unknown>>
-    | undefined
+    Record<string, Record<string, unknown>> | undefined
   const versionMeta: Record<string, unknown> = versions?.[version] ?? {}
   const timeMap = meta.time as Record<string, string> | undefined
   const licenseField = meta.license as string | { type?: string } | undefined
