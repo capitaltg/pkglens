@@ -52,16 +52,14 @@ export async function analyzePypiPackage(
 
   // Build a shallow dep tree from install_requires
   const requiresDist = (info.requires_dist as string[] | null) ?? []
-  const depTree = requiresDist.slice(0, 20).map(
-    (req): DepNode => ({
-      name: parseRequireName(req),
-      version: parseRequireVersion(req),
-      ecosystem: 'pypi',
-      selfBytes: 0,
-      totalBytes: 0,
-      children: [],
-    }),
-  )
+  const depTree = requiresDist.slice(0, 20).map((req): DepNode => ({
+    name: parseRequireName(req),
+    version: parseRequireVersion(req),
+    ecosystem: 'pypi',
+    selfBytes: 0,
+    totalBytes: 0,
+    children: [],
+  }))
 
   return { version, sizeData, depTree, vulnerabilities, maintenanceData }
 }
